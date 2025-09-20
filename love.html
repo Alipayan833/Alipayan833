@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Te Amo ❤️</title>
+  <style>
+    body {
+      background: black;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: sans-serif;
+      overflow: hidden;
+    }
+
+    .Heart__Love {
+      color: #fff;
+      font-size: 3em;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .heart {
+      font-size: 10em;
+      background: linear-gradient(45deg, #ff0099, #ff3300, #ff66cc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    /* Floating hearts */
+    .floating-heart {
+      position: fixed;
+      bottom: -50px;
+      font-size: 2em;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatUp 4s linear forwards;
+    }
+    @keyframes floatUp {
+      to {
+        transform: translateY(-110vh) scale(1.4) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Message style */
+    .message {
+      font-size: 1.5em;
+      margin-top: 1em;
+      animation: fadeIn 2s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0;}
+      to { opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+  <audio autoplay>
+    <source src="https://cdn.pixabay.com/audio/2022/07/26/audio_124b2b0d5e.mp3" type="audio/mpeg">
+    <!-- Puedes cambiar este enlace por cualquier mp3 romántico -->
+  </audio>
+  <div class="Heart__Love">
+    <div class="heart">❤</div>
+    <p>Te Amo</p>
+    <div class="message">Este regalo es para ti, porque eres muy especial 💖</div>
+  </div>
+  <script>
+    // Floating hearts confetti
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.innerHTML = ['❤','💖','💜','💙','💘','💝'][Math.floor(Math.random()*6)];
+      heart.style.color = `hsl(${Math.random()*360},80%,70%)`;
+      heart.style.fontSize = (Math.random()*2+1) + 'em';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+    setInterval(createHeart, 350);
+  </script>
+</body>
+</html>
